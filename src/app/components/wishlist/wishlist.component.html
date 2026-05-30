@@ -3,8 +3,11 @@
   <app-new-wishlist-form></app-new-wishlist-form>
 </section>
 <section class="mb-4 finished-count flex items-center justify-end">
-  <p>{{finishedCount()}} / {{wishlistArray().length}} done</p>
+  <p>{{ finishedCount() }} / {{ wishlistArray().length }}</p>
 </section>
 <section class="wishlist-items min-w-[250px] flex flex-col gap-3">
-  <app-wishlist-item [item]="wlItem" *ngFor="let wlItem of wishlistArray()"></app-wishlist-item>
+  <app-wishlist-item
+    [item]="wlItem"
+    *ngFor="let wlItem of wishlistArray()"
+  ></app-wishlist-item>
 </section>

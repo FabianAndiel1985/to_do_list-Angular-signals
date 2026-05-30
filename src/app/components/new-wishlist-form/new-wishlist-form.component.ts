@@ -19,8 +19,8 @@ export class NewWishlistFormComponent {
       text,
       done: false,
     };
-    console.log({ newItem });
     this.wlService.wlArray.set([newItem, ...this.wlService.wlArray()]);
+    console.log({ newItem });
     const target = e.target as HTMLFormElement;
     target.reset();
   }

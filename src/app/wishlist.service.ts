@@ -1,4 +1,4 @@
-import { effect, Injectable, SettableSignal, signal } from '@angular/core';
+import { effect, Injectable, SettableSignal } from '@angular/core';
 import { DUMMY_WISHLIST_ARR } from './dummy-data';
 import { WishlistItem } from './interfaces/wishlist.interface';
 
@@ -10,9 +10,10 @@ export class WishlistService {
   lsSaver = effect(() => {
     localStorage.setItem('ng-wishlist', JSON.stringify(this.wlArray()));
   });
+
   constructor() {
     const itemsFromStorage = this.getItemsFromStorage();
-    this.wlArray = signal(itemsFromStorage);
+    this.wlArray = itemsFromStorage;
   }
 
   getItemsFromStorage() {
